@@ -2,6 +2,8 @@
 title: "EPPS 6323 - Assignment #3"
 format: html
 editor: visual
+execute: 
+  enabled: false
 ---
 
 ## ML Exercise
