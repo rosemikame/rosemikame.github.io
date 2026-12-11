@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='468.00pt' height='288.00pt' viewBox='0 0 468.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjguMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='468.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwyODguMDA=)'>
+<rect x='0.00' y='0.00' width='468.00' height='288.00' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDUuNzB8MzIyLjc1fDM0LjA5fDIyOS42MA=='>
+    <rect x='45.70' y='34.09' width='277.05' height='195.51' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDUuNzB8MzIyLjc1fDM0LjA5fDIyOS42MA==)'>
+<rect x='45.70' y='34.09' width='277.05' height='195.51' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='58.29' y='192.05' width='31.48' height='28.67' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='89.77' y='65.91' width='31.48' height='154.80' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='121.26' y='65.91' width='31.48' height='154.80' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='152.74' y='48.71' width='31.48' height='172.00' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='184.22' y='42.98' width='31.48' height='177.74' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='215.71' y='117.51' width='31.48' height='103.20' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='247.19' y='186.31' width='31.48' height='34.40' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<rect x='278.67' y='186.31' width='31.48' height='34.40' style='stroke-width: 1.16; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #487C8B;' />
+<line x1='174.36' y1='229.60' x2='174.36' y2='34.09' style='stroke-width: 2.13; stroke: #B65C45; stroke-dasharray: 11.38,11.38; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwyODguMDA=)'>
+<polyline points='45.70,229.60 45.70,34.09 ' style='stroke-width: 1.07; stroke: #455A64; stroke-linecap: square;' />
+<text x='40.32' y='224.30' text-anchor='end' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='40.32' y='166.97' text-anchor='end' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='11.12px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='40.32' y='109.63' text-anchor='end' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='11.12px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='40.32' y='52.30' text-anchor='end' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='11.12px' lengthAdjust='spacingAndGlyphs'>30</text>
+<polyline points='42.71,220.71 45.70,220.71 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='42.71,163.38 45.70,163.38 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='42.71,106.04 45.70,106.04 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='42.71,48.71 45.70,48.71 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='45.70,229.60 322.75,229.60 ' style='stroke-width: 1.07; stroke: #455A64; stroke-linecap: square;' />
+<polyline points='58.29,232.59 58.29,229.60 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='121.26,232.59 121.26,229.60 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='184.22,232.59 184.22,229.60 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='247.19,232.59 247.19,229.60 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<polyline points='310.15,232.59 310.15,229.60 ' style='stroke-width: 1.16; stroke-linecap: butt;' />
+<text x='58.29' y='242.16' text-anchor='middle' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='121.26' y='242.16' text-anchor='middle' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='184.22' y='242.16' text-anchor='middle' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='247.19' y='242.16' text-anchor='middle' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>7</text>
+<text x='310.15' y='242.16' text-anchor='middle' style='font-size: 10.00px;fill: #455A64; font-family: "Helvetica";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text x='184.22' y='255.98' text-anchor='middle' style='font-size: 12.00px;fill: #263238; font-family: "Helvetica";' textLength='98.03px' lengthAdjust='spacingAndGlyphs'>Sepal Length (cm)</text>
+<text transform='translate(23.56,131.85) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px;fill: #263238; font-family: "Helvetica";' textLength='101.36px' lengthAdjust='spacingAndGlyphs'>Number of Flowers</text>
+<rect x='334.70' y='117.23' width='118.35' height='29.24' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='340.68' y='123.21' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='349.32' y1='140.49' x2='349.32' y2='123.21' style='stroke-width: 2.13; stroke: #B65C45; stroke-dasharray: 11.38,11.38; stroke-linecap: butt;' />
+<text x='363.94' y='135.29' style='font-size: 9.60px; font-family: "Helvetica";' textLength='83.14px' lengthAdjust='spacingAndGlyphs'>Mean Sepal Length</text>
+<text x='184.22' y='25.02' text-anchor='middle' style='font-size: 14.00px; font-weight: bold;fill: #263238; font-family: "Helvetica";' textLength='187.36px' lengthAdjust='spacingAndGlyphs'>Distribution of Sepal Length</text>
+<text x='45.70' y='271.06' style='font-size: 9.00px;fill: #455A64; font-family: "Helvetica";' textLength='115.00px' lengthAdjust='spacingAndGlyphs'>Source: R built-in iris dataset</text>
+</g>
+</g>
+</svg>

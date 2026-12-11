@@ -1,0 +1,148 @@
+---
+title: "Assignment 6"
+format: html
+editor: visual
+---
+
+## Assignment 6
+
+Part 1: Run the sample apps and use your own fonts
+
+i\. I ran the five sample Shiny applications provided in Teams. These applications demonstrated the different functionalities that can be incorporated into Shiny, including interactive histograms, summary statistics, reactive outputs, boxplots, and slider inputs. I was able to explore how changes to user inputs can automatically update the information being displayed within an application.
+
+```{r}
+#| eval: false
+#| echo: true
+
+tags$head(
+  tags$style(HTML("
+    body {
+      background-color: white;
+      color: black;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .shiny-input-container {
+      color: #000000;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+  "))
+)
+```
+
+ii\. For this portion of the assignment, I modified the Hello Shiny application by incorporating CSS into the user interface. I utilized Georgia for the body text and Helvetica Neue for the headings. I also included alternative fonts to ensure that the application could maintain a similar appearance across different devices.
+
+iii\. For this portion of the assignment, I utilized the bslib package to modify the fonts and overall theme of the Hello Shiny application. I selected Lora for the body text and Montserrat for the headings. I also incorporated the thematic package to maintain consistency between the fonts utilized within the application and the visualization itself.
+
+```{r}
+#| eval: false
+#| echo: true
+
+library(bslib)
+library(thematic)
+
+# Customize application theme
+theme = bs_theme(
+  version = 5,
+  bg = "#FFFFFF",
+  fg = "#263238",
+  primary = "#487C8B",
+  base_font = font_google("Lora"),
+  heading_font = font_google("Montserrat")
+)
+
+# Match plot fonts to application theme
+thematic::thematic_shiny(font = "auto")
+```
+
+Although both methods allowed me to customize the appearance of the Shiny application, I would prefer to utilize bslib for a future project. I found that bslib provided a more straightforward approach to maintaining consistency throughout the application, especially when incorporating multiple visualizations. CSS, however, may be more beneficial when more specific customization is needed.
+
+Part 2: Three apps on built in datasets
+
+For this application, I utilized the built-in mtcars dataset to explore the relationship between different vehicle characteristics and fuel efficiency. The application allows users to select between vehicle weight, horsepower, and displacement while also filtering vehicles based on their cylinder count. I incorporated a reactive function that allows both the scatterplot and summary table to automatically update based on the selected cylinder count.
+
+i\.
+
+```{r}
+library(shiny)
+library(bslib)
+library(thematic)
+
+# Define user interface
+ui <- fluidPage(
+  
+  # Custom bslib theme
+  theme = bs_theme(
+    version = 5,
+    bg = "#FFFFFF",
+    fg = "#263238",
+    primary = "#487C8B",
+    base_font = font_google("Lora"),
+    heading_font = font_google("Montserrat")
+  ),
+  
+  titlePanel("Hello Shiny!"),
+  
+  sidebarLayout(
+    
+    sidebarPanel(
+      
+      sliderInput(
+        inputId = "bins",
+        label = "Number of bins:",
+        min = 1,
+        max = 50,
+        value = 30
+      )
+      
+    ),
+    
+    mainPanel(
+      
+      plotOutput(outputId = "distPlot")
+      
+    )
+  )
+)
+
+# Define server
+server <- function(input, output) {
+  
+  # Match plot styling to the application theme
+  thematic::thematic_shiny(font = "auto")
+  
+  output$distPlot <- renderPlot({
+    
+    x <- faithful$waiting
+    
+    bins <- seq(
+      min(x),
+      max(x),
+      length.out = input$bins + 1
+    )
+    
+    hist(
+      x,
+      breaks = bins,
+      col = "#75AADB",
+      border = "white",
+      xlab = "Waiting time to next eruption (in mins)",
+      main = "Histogram of waiting times"
+    )
+    
+  })
+}
+
+# Run Shiny application
+shinyApp(ui = ui, server = server)
+```
+
+ii\. For this application, I utilized the built-in mtcars dataset to explore the relationship between different vehicle characteristics and fuel efficiency. The application allows users to select between vehicle weight, horsepower, and displacement while also filtering vehicles based on their cylinder count. I incorporated a reactive function that allows both the scatterplot and summary table to automatically update based on the selected cylinder count.
+
+Part 3: Publish to shinyapps.io
+
+The Shiny applications were developed and tested locally within RStudio. Due to time constraints, the applications were not deployed to an external hosting platform.

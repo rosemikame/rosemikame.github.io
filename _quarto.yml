@@ -30,6 +30,21 @@ website:
             
           - text: "Assignment 4"
             href: epps6356assignment4.qmd
+            
+          - text: "Assignment 5"
+            href: epps6356assignment5.qmd
+            
+          - text: "Assignment 6"
+            href: epps6356assignment6.qmd
+            
+          - text: "Assignment 7"
+            href: epps6356assignment7.qmd
+            
+          - text: "Assignment 8"
+            href: epps6356assignment8.qmd
+            
+          - text: "Assignment 9"
+            href: epps6356assignment9.qmd
 
           - "---"
 

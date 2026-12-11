@@ -1,0 +1,13 @@
+---
+title: "Assignment 7"
+format: html
+editor: visual
+---
+
+## Assignment 7 Hackathon
+
+For this assignment, our group collaborated to develop interactive visualizations using R Shiny to explore electric vehicle adoption and charging infrastructure. Each group member contributed to the development, refinement, and presentation of the interactive visualizations.
+
+The completed applications, source code, AI exchange records, and synergy report can be accessed through our group's shared GitHub repository.
+
+<https://github.com/cykimsovanna/epps6356-assignment7-hackathon?utm_source=chatgpt.com>

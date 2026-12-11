@@ -1,0 +1,700 @@
+---
+title: "Assignment 5"
+format: html
+editor: visual
+---
+
+## Assignment #5
+
+Part 1: Base Graphics
+
+The following charts were created using the functions of the graphics and grDevices packages.
+
+a\. [Histogram]{.underline}:
+
+![](images/clipboard-2864581924.png)
+
+R Code:
+
+```{r}
+#| echo: true
+
+# Load the dataset
+data(iris)
+
+# Define custom colors
+main_color <- "#487C8B"
+
+species_colors <- c(
+  "#487C8B",
+  "#D2A05B",
+  "#879B78"
+)
+
+# Define custom graphics style
+my_style <- function() {
+  par(
+    family = "sans",
+    cex.main = 1.2,
+    cex.lab = 1,
+    cex.axis = 0.9,
+    font.main = 2,
+    col.main = "#263238",
+    col.lab = "#263238",
+    col.axis = "#455A64",
+    pch = 19,
+    lty = 1,
+    lwd = 1.5,
+    las = 1,
+    bty = "l",
+    mar = c(6, 5, 4, 2),
+    bg = "white"
+  )
+}
+
+# Define data source note
+source_note <- function() {
+  mtext(
+    "Source: R built-in iris dataset",
+    side = 1,
+    line = 4.5,
+    adj = 0,
+    cex = 0.75
+  )
+}
+```
+
+b\. Bar Chart
+
+i\. Vertical
+
+```{r}
+## B(i). Vertical Bar Chart
+
+#| echo: true
+#| warning: false
+#| message: false
+
+# Calculate average petal length by species
+mean_petal <- tapply(
+  iris$Petal.Length,
+  iris$Species,
+  mean
+)
+
+# Apply custom graphics style
+op <- my_style()
+
+# Create vertical bar chart
+bar_positions <- barplot(
+  mean_petal,
+  main = "Average Petal Length by Species",
+  xlab = "Species",
+  ylab = "Average Petal Length (cm)",
+  col = main_color,
+  border = NA,
+  ylim = c(0, 7)
+)
+
+# Add numerical labels
+text(
+  x = bar_positions,
+  y = mean_petal,
+  labels = round(mean_petal, 2),
+  pos = 3,
+  cex = 0.9
+)
+
+# Add data source
+source_note()
+
+# Restore graphics settings
+par(op)
+
+```
+
+ii\. Horizontal
+
+```{r}
+## B(ii). Horizontal Bar Chart
+
+#| echo: true
+#| warning: false
+#| message: false
+
+# Apply custom graphics style
+op <- my_style()
+
+# Adjust margins for horizontal labels
+par(mar = c(6, 8, 4, 2))
+
+# Create horizontal bar chart
+bar_positions <- barplot(
+  mean_petal,
+  horiz = TRUE,
+  main = "Average Petal Length by Species",
+  xlab = "Average Petal Length (cm)",
+  ylab = "Species",
+  col = main_color,
+  border = NA,
+  xlim = c(0, 7)
+)
+
+# Add numerical labels
+text(
+  x = mean_petal,
+  y = bar_positions,
+  labels = round(mean_petal, 2),
+  pos = 4,
+  cex = 0.9
+)
+
+# Add data source
+source_note()
+
+# Restore graphics settings
+par(op)
+
+```
+
+c\. Pie Chart
+
+```{r}
+## C. Pie Chart
+
+#| echo: true
+#| warning: false
+#| message: false
+
+# Calculate frequency and percentage
+species_count <- table(iris$Species)
+species_percent <- prop.table(species_count) * 100
+
+# Apply custom graphics style
+op <- my_style()
+
+# Create pie chart
+pie(
+  species_count,
+  labels = paste0(
+    names(species_count),
+    "\n",
+    round(species_percent, 1),
+    "%"
+  ),
+  col = species_colors,
+  border = "white",
+  main = "Distribution of Iris Species"
+)
+
+# Add legend
+legend(
+  "topright",
+  legend = names(species_count),
+  fill = species_colors,
+  bty = "n",
+  cex = 0.8
+)
+
+# Add data source
+source_note()
+
+# Restore graphics settings
+par(op)
+
+```
+
+d\. Boxplot
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Apply custom graphics style
+op <- my_style()
+
+# Create boxplot
+boxplot(
+  Sepal.Length ~ Species,
+  data = iris,
+  main = "Sepal Length Across Iris Species",
+  xlab = "Species",
+  ylab = "Sepal Length (cm)",
+  col = main_color,
+  border = "#263238",
+  outline = TRUE,
+  pch = 19
+)
+
+# Add data source
+source_note()
+
+# Restore graphics settings
+par(op)
+```
+
+e: Scatterplot
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Apply custom graphics style
+op <- my_style()
+
+# Create scatterplot
+plot(
+  iris$Petal.Length,
+  iris$Petal.Width,
+  main = "Relationship Between Petal Length and Width",
+  xlab = "Petal Length (cm)",
+  ylab = "Petal Width (cm)",
+  col = species_colors[as.integer(iris$Species)],
+  pch = 19,
+  cex = 1.1
+)
+
+# Add legend
+legend(
+  "topleft",
+  legend = levels(iris$Species),
+  col = species_colors,
+  pch = 19,
+  bty = "n",
+  cex = 0.85
+)
+
+# Add data source
+source_note()
+
+# Restore graphics settings
+par(op)
+```
+
+Part 2: ggplot2
+
+a\. Histogram:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Load ggplot2 package
+library(ggplot2)
+```
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Define custom ggplot2 theme
+theme_mine <- function() {
+  theme_classic(
+    base_size = 12,
+    base_family = "sans"
+  ) +
+    theme(
+      plot.title = element_text(
+        face = "bold",
+        size = 14,
+        color = "#263238",
+        hjust = 0.5
+      ),
+      axis.title = element_text(
+        color = "#263238",
+        size = 12
+      ),
+      axis.text = element_text(
+        color = "#455A64",
+        size = 10
+      ),
+      axis.line = element_line(
+        color = "#455A64",
+        linewidth = 0.5
+      ),
+      plot.caption = element_text(
+        color = "#455A64",
+        size = 9,
+        hjust = 0
+      ),
+      legend.title = element_blank(),
+      plot.background = element_rect(
+        fill = "white",
+        color = NA
+      ),
+      plot.margin = margin(15, 15, 15, 15)
+    )
+}
+```
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Create histogram using ggplot2
+p_hist <- ggplot(iris, aes(x = Sepal.Length)) +
+  geom_histogram(
+    breaks = seq(4, 8, by = 0.5),
+    closed = "right",
+    fill = main_color,
+    color = "white"
+  ) +
+  geom_vline(
+    aes(
+      xintercept = mean(Sepal.Length),
+      linetype = "Mean Sepal Length"
+    ),
+    color = "#B65C45",
+    linewidth = 1
+  ) +
+  scale_linetype_manual(
+    values = c("Mean Sepal Length" = "dashed")
+  ) +
+  labs(
+    title = "Distribution of Sepal Length",
+    x = "Sepal Length (cm)",
+    y = "Number of Flowers",
+    caption = "Source: R built-in iris dataset"
+  ) +
+  theme_mine()
+
+# Display histogram
+p_hist
+```
+
+The histogram was easier to produce using base graphics because the hist() function provided a straightforward approach to creating the visualization. However, ggplot2 provided a more structured approach to customizing the histogram by allowing me to add the reference line, legend, and custom theme through separate layers.
+
+Vertical Bar Chart:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Convert average petal length into a data frame
+petal_data <- data.frame(
+  Species = factor(
+    names(mean_petal),
+    levels = levels(iris$Species)
+  ),
+  Mean_Petal = as.numeric(mean_petal)
+)
+
+# Create vertical bar chart
+p_vertical <- ggplot(
+  petal_data,
+  aes(x = Species, y = Mean_Petal)
+) +
+  geom_col(fill = main_color) +
+  geom_text(
+    aes(label = round(Mean_Petal, 2)),
+    vjust = -0.5,
+    size = 3.5
+  ) +
+  scale_y_continuous(
+    limits = c(0, 7),
+    expand = expansion(mult = c(0, 0.05))
+  ) +
+  labs(
+    title = "Average Petal Length by Species",
+    x = "Species",
+    y = "Average Petal Length (cm)",
+    caption = "Source: R built-in iris dataset"
+  ) +
+  theme_mine()
+
+# Display vertical bar chart
+p_vertical
+```
+
+The vertical bar chart was relatively straightforward to create using both graphics systems. However, ggplot2 made it easier to incorporate numerical labels through geom_text() and maintain consistent formatting through the custom theme function.
+
+Horizontal Bar Chart:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+# Create horizontal bar chart
+p_horizontal <- ggplot(
+  petal_data,
+  aes(x = Species, y = Mean_Petal)
+) +
+  geom_col(fill = main_color) +
+  geom_text(
+    aes(label = round(Mean_Petal, 2)),
+    hjust = -0.3,
+    size = 3.5
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    limits = c(0, 7),
+    expand = expansion(mult = c(0, 0.05))
+  ) +
+  labs(
+    title = "Average Petal Length by Species",
+    x = "Species",
+    y = "Average Petal Length (cm)",
+    caption = "Source: R built-in iris dataset"
+  ) +
+  theme_mine()
+
+# Display horizontal bar chart
+p_horizontal
+```
+
+The horizontal bar chart was easier to create using base graphics because I only needed to change the horiz argument to TRUE. However, ggplot2 allowed me to maintain the same structure and formatting as the vertical bar chart by incorporating the coord_flip() function.
+
+Part 3: Output Formulas
+
+```{r}
+dir.create(
+  "assignment5_outputs",
+  showWarnings = FALSE
+)
+```
+
+```{r}
+base_histogram <- function() {
+  
+  op <- my_style()
+  
+  hist(
+    iris$Sepal.Length,
+    breaks = seq(4, 8, by = 0.5),
+    main = "Distribution of Sepal Length",
+    xlab = "Sepal Length (cm)",
+    ylab = "Number of Flowers",
+    col = main_color,
+    border = "white"
+  )
+  
+  abline(
+    v = mean(iris$Sepal.Length),
+    col = "#B65C45",
+    lty = 2,
+    lwd = 2
+  )
+  
+  legend(
+    "topright",
+    legend = "Mean Sepal Length",
+    col = "#B65C45",
+    lty = 2,
+    lwd = 2,
+    bty = "n"
+  )
+  
+  source_note()
+  
+  par(op)
+}
+```
+
+```{r}
+#| echo: true
+#| results: hide
+
+# PDF
+pdf(
+  "assignment5_outputs/base_histogram.pdf",
+  width = 6.5,
+  height = 4
+)
+base_histogram()
+dev.off()
+
+# SVG
+svg(
+  "assignment5_outputs/base_histogram.svg",
+  width = 6.5,
+  height = 4
+)
+base_histogram()
+dev.off()
+
+# PNG
+png(
+  "assignment5_outputs/base_histogram.png",
+  width = 6.5,
+  height = 4,
+  units = "in",
+  res = 300
+)
+base_histogram()
+dev.off()
+
+# JPG
+jpeg(
+  "assignment5_outputs/base_histogram.jpg",
+  width = 6.5,
+  height = 4,
+  units = "in",
+  res = 300,
+  quality = 95
+)
+base_histogram()
+dev.off()
+
+# TIFF
+tiff(
+  "assignment5_outputs/base_histogram.tiff",
+  width = 6.5,
+  height = 4,
+  units = "in",
+  res = 300,
+  compression = "lzw"
+)
+base_histogram()
+dev.off()
+
+# BMP
+bmp(
+  "assignment5_outputs/base_histogram.bmp",
+  width = 6.5,
+  height = 4,
+  units = "in",
+  res = 300
+)
+base_histogram()
+dev.off()
+```
+
+```{r}
+#| echo: true
+
+# PDF
+ggsave(
+  "assignment5_outputs/ggplot_histogram.pdf",
+  plot = p_hist,
+  width = 6.5,
+  height = 4,
+  units = "in"
+)
+
+# SVG
+ggsave(
+  "assignment5_outputs/ggplot_histogram.svg",
+  plot = p_hist,
+  width = 6.5,
+  height = 4,
+  units = "in"
+)
+
+# PNG
+ggsave(
+  "assignment5_outputs/ggplot_histogram.png",
+  plot = p_hist,
+  width = 6.5,
+  height = 4,
+  units = "in",
+  dpi = 300
+)
+
+# JPG
+ggsave(
+  "assignment5_outputs/ggplot_histogram.jpg",
+  plot = p_hist,
+  width = 6.5,
+  height = 4,
+  units = "in",
+  dpi = 300,
+  quality = 95
+)
+
+# TIFF
+ggsave(
+  "assignment5_outputs/ggplot_histogram.tiff",
+  plot = p_hist,
+  width = 6.5,
+  height = 4,
+  units = "in",
+  dpi = 300,
+  compression = "lzw"
+)
+
+# BMP
+ggsave(
+  "assignment5_outputs/ggplot_histogram.bmp",
+  plot = p_hist,
+  device = grDevices::bmp,
+  width = 6.5,
+  height = 4,
+  units = "in",
+  dpi = 300
+)
+```
+
+```{r}
+list.files("assignment5_outputs")
+```
+
+```{r}
+system2("open", "assignment5_outputs")
+```
+
+```{r}
+formats <- c(
+  "pdf", "svg", "png",
+  "jpg", "tiff", "bmp"
+)
+
+format_comparison <- data.frame(
+  
+  Format = toupper(formats),
+  
+  Type = c(
+    "Vector", "Vector", "Raster",
+    "Raster", "Raster", "Raster"
+  ),
+  
+  Base_Size_KB = round(
+    file.size(
+      paste0(
+        "assignment5_outputs/base_histogram.",
+        formats
+      )
+    ) / 1024, 2
+  ),
+  
+  GGplot_Size_KB = round(
+    file.size(
+      paste0(
+        "assignment5_outputs/ggplot_histogram.",
+        formats
+      )
+    ) / 1024, 2
+  ),
+  
+  Compression = c(
+    "Lossless", "Lossless", "Lossless",
+    "Lossy", "Lossless", "Lossless"
+  ),
+  
+  Transparency = c(
+    "Yes", "Yes", "Yes",
+    "No", "Yes", "Limited"
+  )
+)
+
+knitr::kable(
+  format_comparison,
+  caption = "Comparison of Graphics Output Formats"
+)
+```
+
+When comparing the six file formats at 400% zoom, the vector formats, PDF and SVG, maintained the clarity of the text and lines. The raster formats, including PNG, JPG, TIFF, and BMP, showed varying degrees of pixelation when enlarged. Although the raster formats were exported at 300 dpi, they did not maintain the same scalability as the vector formats. JPEG may also introduce compression artifacts due to its lossy compression method.
+
+Reflection:
+
+The use of pie charts is generally discouraged within the field of data visualization, but there are certain instances where they may be appropriate. Cleveland and McGill (1984) discusses how individuals are better able to interpret position and length in comparison to angles. This is why bar charts may be more effective when comparing values across different categories.
+
+I believe that pie charts can still be useful when the objective is to demonstrate the overall composition of a dataset. For example, the pie chart I created for this assignment displays the distribution of the three species within the iris dataset. Each species makes up approximately 33.3% of the dataset. Since there are only three categories, the visualization is relatively easy to interpret, and the percentage labels allow the audience to identify the proportion that each species makes up.
+
+Although a bar chart could have been utilized to display the same information, I believe that a pie chart was appropriate in this instance. Ultimately, the decision to utilize a pie chart should depend on the type of data being presented and what the visualization is aiming to communicate.

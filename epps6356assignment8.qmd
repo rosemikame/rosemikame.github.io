@@ -1,0 +1,70 @@
+---
+title: "Assignment 8"
+format: html
+editor: visual
+---
+
+## Assignment 8
+
+## DFW Electric Vehicle Dashboard
+
+For this assignment, our group developed a dashboard to explore the relationship between electric vehicle adoption and the availability of public charging infrastructure across the Dallas-Fort Worth region.
+
+Part A - Project Plan
+
+Research Question and Audience:
+
+Our research question is whether electric vehicle (EV) charging infrastructure is expanding in areas where EV demand is also increasing. Specifically, we aim to examine the distribution of public charging infrastructure and EV registrations across the Dallas-Fort Worth (DFW) region and whether the growth of charging infrastructure has kept pace with the growth of EV registrations over time.
+
+The intended audience includes policymakers, urban planners, current and prospective EV owners, and individuals interested in transportation infrastructure and sustainability.
+
+Data Sources and Variables:
+
+Our project utilizes data from the following sources:
+
+- **DFW Clean Cities (DFWCC):** Electric vehicle registrations and adoption rates by county.
+
+- **Alternative Fuels Data Center (AFDC):** Public EV charging stations and charging ports.
+
+- **U.S. Census Bureau – Population Estimates Program (PEP):** Annual county-level population estimates.
+
+- **U.S. Census Bureau – American Community Survey (ACS):** Median household income, homeownership rates, and multifamily housing characteristics.
+
+Our study focuses on 16 counties within the DFW region, utilizing annual observations from 2022 to 2026. The unit of analysis is county-year.
+
+The primary independent variable is EV demand, measured through EV registrations and adoption rates. The primary dependent variable is the availability of public EV charging infrastructure, measured through charging stations and charging ports. Additional socioeconomic and demographic variables will be incorporated to explore differences across counties.
+
+Proposed Visualizations:
+
+Our dashboard will incorporate several visualizations to examine the distribution, growth, and relationship between EV adoption and charging infrastructure.
+
+- **Chart 5 – Circular Bar Chart:** Compare multiple EV-related indicators across the 16 DFW counties.
+
+- **Chart 9 – Scatterplot:** Examine the relationship between EV adoption and the availability of charging infrastructure.
+
+- **Chart 18 – Bubble Chart:** Examine the relationship between EV registrations and adoption rates while accounting for differences in total registered vehicles.
+
+- **Line Chart:** Examine changes in EV registrations and charging infrastructure over time.
+
+- **Choropleth Map:** Visualize the geographical distribution of EV adoption and charging infrastructure across the DFW region.
+
+Our dashboard will incorporate interactive features that allow users to explore the data based on their interests. Users will be able to select different counties, adjust the year being displayed, compare multiple indicators, and access additional information through interactive tooltips.
+
+These features will allow users to examine both regional trends and county-level differences in EV adoption and charging infrastructure.
+
+Deployment:
+
+Our dashboard will be developed using RStudio and R Shiny, with the source code maintained within a shared GitHub repository. We will utilize Posit Connect Cloud to publish the interactive dashboard because it supports Shiny applications and allows users to access the visualizations directly through their web browsers.
+
+Interactive Dashboard
+
+Our dashboard provides an interactive approach to exploring electric vehicle adoption and charging infrastructure across the DFW region. Users can examine changes over time, compare counties, and explore relationships between EV adoption, infrastructure availability, and socioeconomic characteristics.
+
+- [Interactive EV Dashboard](https://cykimsovanna-north-central-texas-ev-dashboard.share.connect.posit.cloud/)
+
+  Dashboard
+
+The dashboard allows users to explore and compare electric vehicle registrations, charging infrastructure, and adoption rates across the DFW counties over time.
+
+- [Interactive Dashboard](https://cykimsovanna-north-central-texas-ev-dashboard.share.connect.posit.cloud/)
+- [GitHub Repository](https://github.com/cykimsovanna/epps6356-dfw-ev-project)

@@ -1,0 +1,45 @@
+---
+title: "Assignment 9"
+format: html
+editor: visual
+---
+
+## Assignment 9
+
+## Part A: Spatial Plan: 
+
+## Units and Boundaries
+
+Our project examines the geographical distribution of electric vehicle (EV) adoption and public charging infrastructure across 16 counties within the Dallas-Fort Worth (DFW) region. The geographic unit of observation is the county, while the unit of analysis for our longitudinal dataset is county-year.
+
+County boundaries will be obtained from the U.S. Census Bureau through the tigris package in R. County-level observations will be matched to their corresponding geographic boundaries using county FIPS codes.
+
+### Variables
+
+Our spatial visualizations will incorporate the following variables:
+
+| Variable | Measurement | Map Type |
+|----|----|----|
+| EV Adoption Rate | Percentage of registered vehicles that are electric | Choropleth |
+| Charging Port Availability | Public charging ports per 1,000 residents | Choropleth |
+| EV Registrations | Total number of registered EVs | Proportional Symbols |
+| Charging Stations | Total number of public charging stations | Proportional Symbols |
+| Charging Ports | Total number of public charging ports | Proportional Symbols |
+
+Normalized variables will be represented through choropleth maps to allow for more meaningful comparisons across counties of different population sizes. Variables representing counts or totals will be represented through proportional symbols.
+
+### Coordinate Reference Systems
+
+The following coordinate reference systems will be utilized for the spatial visualizations:
+
+- **EPSG:4326 (WGS 84):** This coordinate reference system will be used to store geographic data in latitude and longitude coordinates.
+
+- **EPSG:5070 (Albers Equal Area):** This projection will be utilized for static maps because it preserves relative geographic area and is appropriate for mapping the contiguous United States.
+
+- **EPSG:3857 (Web Mercator):** This projection will be utilized for interactive maps through Leaflet because it is compatible with web-based mapping applications.
+
+### Interaction
+
+The interactive dashboard will allow users to explore the geographical distribution of EV adoption and charging infrastructure by selecting different variables and years from 2022 to 2026.
+
+Users will be able to compare counties and examine changes in EV adoption and charging infrastructure over time. Additional information will be accessible through interactive tooltips, while accompanying charts and county-level summaries will update based on user selections.
